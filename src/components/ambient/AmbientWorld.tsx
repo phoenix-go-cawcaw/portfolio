@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useTheme } from "@/context/ThemeContext";
-import CherryBlossoms from "./CherryBlossoms";
 import WindLines from "./WindLines";
 
 /**
@@ -47,7 +46,6 @@ const AmbientWorld = () => {
         <StarsLayer />
         <WindParticles />
         <Lantern />
-        <CherryBlossoms />
         <WindLines />
       </Suspense>
     </div>
