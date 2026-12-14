@@ -11,7 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
-/public/Phoenix_Chung_CV.pdf
+*[Cc][Vv]*.[pP][dD][fF]
 
 # Editor directories and files
 .vscode/*
