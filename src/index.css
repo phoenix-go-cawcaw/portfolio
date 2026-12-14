@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;700&family=Noto+Sans+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -825,6 +825,63 @@
   border-radius: 999px;
   transition: opacity 1.8s ease;
   pointer-events: none;
+}
+.sun-moon-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 190px;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.sun-moon-guide-circle,
+.sun-moon-guide-arrow {
+  fill: none;
+  stroke: hsl(var(--seal));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 1px hsl(var(--seal) / 0.18));
+}
+.sun-moon-guide-circle {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: sun-moon-guide-draw 900ms ease-out 150ms forwards;
+}
+.sun-moon-guide-arrow {
+  stroke-width: 2;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: sun-moon-guide-draw 650ms ease-out 750ms forwards;
+}
+.sun-moon-guide-text {
+  fill: hsl(var(--seal));
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  font-weight: 500;
+  transform: rotate(-8deg);
+  transform-origin: 42px 166px;
+  opacity: 0;
+  animation: sun-moon-guide-label 350ms ease-out 1.2s forwards;
+}
+@keyframes sun-moon-guide-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sun-moon-guide-label {
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-moon-guide-circle,
+  .sun-moon-guide-arrow {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .sun-moon-guide-text {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 /* ---------- Fireflies (night mode) ---------- */
